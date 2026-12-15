@@ -1,3 +1,9 @@
+# amazon-review-sentiment
+STAT 5293 Final Project - End-to-End Machine Learning Pipeline
+
+
+## Reference Repository
+
 # Amazon Reviews ML pipeline — extracted source (without Docker)
 
 Source: ML_pipeline.docx. All 110 standalone monospaced blocks are preserved in reference/all_blocks.txt in source order. The index maps each block to its destination. Named files retain the original paths; EDA blocks 30–39 are combined in order. Unnamed Python and SQL examples are in examples/. Two Python snippets embedded in shell commands are also extracted separately. Non-code examples and outputs are kept separately. No Docker material is included.
