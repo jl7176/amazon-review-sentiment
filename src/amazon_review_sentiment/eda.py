@@ -178,3 +178,109 @@ plt.savefig(
 )
 
 plt.close()
+
+### Additional EDA
+
+# Save calculated statistics
+cardinality.to_csv(
+    REPORT_DIR / "cardinality_comparison.csv",
+    index=False
+)
+
+ratings.to_csv(
+    REPORT_DIR / "rating_distribution.csv",
+    index=False
+)
+
+# Duplicate reviews
+duplicates = save_table(
+    "duplicate_reviews",
+    f"""
+    SELECT
+        COUNT(*) AS duplicated_review_ids,
+        COALESCE(SUM(n - 1), 0) AS duplicate_rows
+    FROM (
+        SELECT review_id, COUNT(*) AS n
+        FROM {conn.TABLE}
+        WHERE review_id IS NOT NULL
+          AND TRIM(review_id) <> ''
+        GROUP BY review_id
+        HAVING COUNT(*) > 1
+    ) AS duplicated
+    """
+)
+
+# Missing data
+missing = save_table(
+    "missing_data",
+    f"""
+    SELECT
+        COUNT(*) AS total_reviews,
+        COUNT_IF(
+            review_id IS NULL OR TRIM(review_id) = ''
+        ) AS missing_review_id,
+        COUNT_IF(
+            customer_id IS NULL OR TRIM(customer_id) = ''
+        ) AS missing_customer_id,
+        COUNT_IF(
+            product_id IS NULL OR TRIM(product_id) = ''
+        ) AS missing_product_id,
+        COUNT_IF(
+            review_headline IS NULL
+            OR TRIM(review_headline) = ''
+        ) AS missing_headline,
+        COUNT_IF(
+            review_body IS NULL OR TRIM(review_body) = ''
+        ) AS missing_body,
+        COUNT_IF(
+            star_rating IS NULL
+            OR star_rating NOT BETWEEN 1 AND 5
+        ) AS invalid_rating,
+        COUNT_IF(review_date IS NULL) AS missing_date
+    FROM {conn.TABLE}
+    """
+)
+
+# Three-class sentiment distribution
+sentiment = ratings.assign(
+    sentiment=ratings["star_rating"].map({
+        1: "Negative",
+        2: "Negative",
+        3: "Neutral",
+        4: "Positive",
+        5: "Positive"
+    })
+).groupby("sentiment")["n"].sum().reindex(
+    ["Negative", "Neutral", "Positive"]
+).reset_index()
+
+sentiment["proportion"] = (
+    sentiment["n"] / sentiment["n"].sum()
+)
+
+sentiment.to_csv(
+    REPORT_DIR / "sentiment_distribution.csv",
+    index=False
+)
+
+print("\nSentiment distribution\n", sentiment)
+
+plt.bar(
+    sentiment["sentiment"],
+    sentiment["proportion"],
+    color=["indianred", "orange", "seagreen"]
+)
+
+plt.xlabel("Sentiment")
+plt.ylabel("Proportion")
+plt.title("Distribution of Amazon Review Sentiments")
+plt.ylim(0, 1)
+plt.tight_layout()
+
+plt.savefig(
+    FIGURE_DIR / "sentiment_distribution.png",
+    dpi=150
+)
+
+plt.close()
+

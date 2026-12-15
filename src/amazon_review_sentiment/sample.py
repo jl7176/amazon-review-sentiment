@@ -38,7 +38,7 @@ test_df = save_table_parquet(
                 WHEN star_rating = 3 THEN 1
                 ELSE 2
             END AS label
-        FROM dsoaws.amazon_reviews_parquet
+        FROM dsoaws.amazon_reviews_final_parquet
         WHERE star_rating BETWEEN 1 AND 5
           AND review_id IS NOT NULL
           AND review_date IS NOT NULL

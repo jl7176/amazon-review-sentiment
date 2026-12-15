@@ -4,10 +4,10 @@ import os
 
 REGION = "us-east-1"
 SESSION = boto3.Session(region_name=REGION)
-BUCKET = "sagemaker-us-east-1-592653288270"
+BUCKET = os.environ.get("ATHENA_RESULTS_BUCKET", "s3-45-6")
 
 DATABASE = "dsoaws"
-TABLE = "amazon_reviews_parquet"
+TABLE = "amazon_reviews_final_parquet"
 S3_OUTPUT = f"s3://{BUCKET}/athena-results/"
 
 athena = SESSION.client("athena")
