@@ -1,0 +1,48 @@
+============================================================= test session starts =============================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/ec2-user/SageMaker/amazon-review-sentiment/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ec2-user/SageMaker/amazon-review-sentiment
+configfile: pyproject.toml
+plugins: anyio-4.16.0, cov-7.1.0, platformdirs-4.14.9
+collecting ... collected 21 items
+
+tests/integration/test_s3.py::test_s3_download PASSED                                                                                   [  4%]
+tests/integration/test_training.py::test_training_and_serialization PASSED                                                              [  9%]
+tests/unit/test_model.py::test_model_probabilities PASSED                                                                               [ 14%]
+tests/unit/test_preprocess.py::test_rating_to_sentiment[1-0] PASSED                                                                     [ 19%]
+tests/unit/test_preprocess.py::test_rating_to_sentiment[2-0] PASSED                                                                     [ 23%]
+tests/unit/test_preprocess.py::test_rating_to_sentiment[3-1] PASSED                                                                     [ 28%]
+tests/unit/test_preprocess.py::test_rating_to_sentiment[4-2] PASSED                                                                     [ 33%]
+tests/unit/test_preprocess.py::test_rating_to_sentiment[5-2] PASSED                                                                     [ 38%]
+tests/unit/test_preprocess.py::test_invalid_rating[0] PASSED                                                                            [ 42%]
+tests/unit/test_preprocess.py::test_invalid_rating[6] PASSED                                                                            [ 47%]
+tests/unit/test_preprocess.py::test_invalid_rating[-1] PASSED                                                                           [ 52%]
+tests/unit/test_preprocess.py::test_invalid_rating[None] PASSED                                                                         [ 57%]
+tests/unit/test_preprocess.py::test_invalid_rating[five] PASSED                                                                         [ 61%]
+tests/unit/test_preprocess.py::test_invalid_rating[2.5] PASSED                                                                          [ 66%]
+tests/unit/test_preprocess.py::test_invalid_rating[True] PASSED                                                                         [ 71%]
+tests/unit/test_preprocess.py::test_clean_html PASSED                                                                                   [ 76%]
+tests/unit/test_preprocess.py::test_clean_whitespace PASSED                                                                             [ 80%]
+tests/unit/test_preprocess.py::test_clean_missing PASSED                                                                                [ 85%]
+tests/unit/test_preprocess.py::test_preserve_negation PASSED                                                                            [ 90%]
+tests/unit/test_preprocess.py::test_combine_text PASSED                                                                                 [ 95%]
+tests/unit/test_preprocess.py::test_missing_headline PASSED                                                                             [100%]
+
+=============================================================== tests coverage ================================================================
+______________________________________________ coverage: platform linux, python 3.13.18-final-0 _______________________________________________
+
+Name                                          Stmts   Miss  Cover   Missing
+---------------------------------------------------------------------------
+src/amazon_review_sentiment/connect.py           21     21     0%   1-44
+src/amazon_review_sentiment/eda.py               50     50     0%   1-285
+src/amazon_review_sentiment/evaluate.py          56     56     0%   1-183
+src/amazon_review_sentiment/ingest.py             7      7     0%   1-11
+src/amazon_review_sentiment/predict.py           21     21     0%   1-77
+src/amazon_review_sentiment/preprocess.py        21      0   100%
+src/amazon_review_sentiment/sample.py            11     11     0%   1-85
+src/amazon_review_sentiment/train.py             61     61     0%   1-217
+src/amazon_review_sentiment/train_online.py      31     31     0%   1-106
+---------------------------------------------------------------------------
+TOTAL                                           279    258     8%
+Coverage XML written to file coverage.xml
+============================================================= 21 passed in 2.91s ==============================================================

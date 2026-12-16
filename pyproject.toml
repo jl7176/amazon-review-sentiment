@@ -28,4 +28,5 @@ dependencies = [
 dev = [
     "ipykernel>=7.4.0",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
 ]
