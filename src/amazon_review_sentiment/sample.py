@@ -70,13 +70,13 @@ test_df = save_table_parquet(
     )
     SELECT *,
         CASE
-            WHEN ABS(from_big_endian_64(xxhash64(to_utf8(CAST(review_id AS VARCHAR))))) % 100 < 80
+            WHEN review_date < DATE '2014-01-01'
                 THEN 'train'
-            WHEN ABS(from_big_endian_64(xxhash64(to_utf8(CAST(review_id AS VARCHAR))))) % 100 < 90
+            WHEN review_date < DATE '2015-01-01'
                 THEN 'validation'
             ELSE 'test'
         END AS split
-    
+
     FROM deduplicated
     """
 )

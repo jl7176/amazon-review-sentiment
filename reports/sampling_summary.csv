@@ -1,0 +1,6 @@
+Metric,Value
+Original dataset size,10278828.0
+Target sample fraction,0.01
+Sampled dataset size,102682.0
+Actual sample fraction,0.009989660299792934
+Duplicate review IDs,0.0
