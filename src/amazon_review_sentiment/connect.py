@@ -1,6 +1,7 @@
+import os
+
 import awswrangler as wr
 import boto3
-import os
 
 REGION = "us-east-1"
 SESSION = boto3.Session(region_name=REGION)
@@ -16,28 +17,19 @@ s3 = SESSION.client("s3")
 
 def execute_sql(sql, database=None):
 
-    config = {
-        "QueryString": sql,
-        "ResultConfiguration": {
-            "OutputLocation": S3_OUTPUT
-        }
-    }
+    config = {"QueryString": sql, "ResultConfiguration": {"OutputLocation": S3_OUTPUT}}
 
     if database is not None:
-        config["QueryExecutionContext"] = {
-            "Database": database
-        }
+        config["QueryExecutionContext"] = {"Database": database}
 
     response = athena.start_query_execution(**config)
 
     query_id = response["QueryExecutionId"]
 
-    execution = wr.athena.wait_query(
-        query_execution_id=query_id,
-        boto3_session=SESSION
-    )
+    execution = wr.athena.wait_query(query_execution_id=query_id, boto3_session=SESSION)
 
     return execution
+
 
 def query(sql, database=DATABASE):
 
@@ -47,7 +39,5 @@ def query(sql, database=DATABASE):
         s3_output=S3_OUTPUT,
         boto3_session=SESSION,
         ctas_approach=False,
-        athena_cache_settings={
-            "max_cache_seconds": 0
-        }
+        athena_cache_settings={"max_cache_seconds": 0},
     )

@@ -1,11 +1,10 @@
-from pathlib import Path
 import time
+from pathlib import Path
 
 import joblib
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-
 from sklearn.base import clone
 from sklearn.metrics import f1_score
 
@@ -21,15 +20,11 @@ def main():
 
     df = pd.read_parquet(
         "data/samples/reviews.parquet",
-        filters=[("split", "in", ["train", "validation"])]
+        filters=[("split", "in", ["train", "validation"])],
     )
 
     df["text"] = [
-        combine_text(h, b)
-        for h, b in zip(
-            df["review_headline"],
-            df["review_body"]
-        )
+        combine_text(h, b) for h, b in zip(df["review_headline"], df["review_body"])
     ]
 
     train_df = df[df["split"] == "train"].reset_index(drop=True)
@@ -38,9 +33,7 @@ def main():
     X_val = val_df["text"]
     y_val = val_df["label"]
 
-    selected_model = joblib.load(
-        "models/logistic_regression_tuned.joblib"
-    )
+    selected_model = joblib.load("models/logistic_regression_tuned.joblib")
 
     fractions = [0.10, 0.25, 0.50, 0.75, 1.00]
 
@@ -50,12 +43,9 @@ def main():
     results = []
 
     for fraction in fractions:
-
         n_train = int(len(train_df) * fraction)
 
-        subset = train_df.iloc[
-            np.sort(indices[:n_train])
-        ]
+        subset = train_df.iloc[np.sort(indices[:n_train])]
 
         X_train = subset["text"]
         y_train = subset["label"]
@@ -74,41 +64,32 @@ def main():
         val_predictions = model.predict(X_val)
 
         train_f1 = f1_score(
-            y_train,
-            train_predictions,
-            average="macro",
-            zero_division=0
+            y_train, train_predictions, average="macro", zero_division=0
         )
 
-        val_f1 = f1_score(
-            y_val,
-            val_predictions,
-            average="macro",
-            zero_division=0
-        )
+        val_f1 = f1_score(y_val, val_predictions, average="macro", zero_division=0)
 
-        results.append({
-            "train_fraction": fraction,
-            "n_train": n_train,
-            "train_macro_f1": train_f1,
-            "validation_macro_f1": val_f1,
-            "fit_seconds": fit_seconds
-        })
+        results.append(
+            {
+                "train_fraction": fraction,
+                "n_train": n_train,
+                "train_macro_f1": train_f1,
+                "validation_macro_f1": val_f1,
+                "fit_seconds": fit_seconds,
+            }
+        )
 
         print(
             f"Fraction={fraction:.0%}, "
             f"N={n_train}, "
             f"Train F1={train_f1:.4f}, "
             f"Validation F1={val_f1:.4f}",
-            flush=True
+            flush=True,
         )
 
     results_df = pd.DataFrame(results)
 
-    results_df.to_csv(
-        REPORT_DIR / "learning_curve.csv",
-        index=False
-    )
+    results_df.to_csv(REPORT_DIR / "learning_curve.csv", index=False)
 
     plt.figure(figsize=(9, 5))
 
@@ -116,14 +97,14 @@ def main():
         results_df["n_train"],
         results_df["train_macro_f1"],
         marker="o",
-        label="Training Macro F1"
+        label="Training Macro F1",
     )
 
     plt.plot(
         results_df["n_train"],
         results_df["validation_macro_f1"],
         marker="o",
-        label="Validation Macro F1"
+        label="Validation Macro F1",
     )
 
     plt.xlabel("Number of Training Reviews")
@@ -133,10 +114,7 @@ def main():
     plt.grid(alpha=0.3)
     plt.tight_layout()
 
-    plt.savefig(
-        FIGURE_DIR / "learning_curve.png",
-        dpi=150
-    )
+    plt.savefig(FIGURE_DIR / "learning_curve.png", dpi=150)
 
     plt.close()
 

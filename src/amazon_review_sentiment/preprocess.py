@@ -28,32 +28,15 @@ def clean_text(text: str | None) -> str:
 
     text = html.unescape(text)
 
-    text = re.sub(
-        r"<[^>]+>",
-        " ",
-        text
-    )
+    text = re.sub(r"<[^>]+>", " ", text)
 
-    text = re.sub(
-        r"https?://\S+",
-        " URL ",
-        text
-    )
+    text = re.sub(r"https?://\S+", " URL ", text)
 
     text = re.sub(r"\s+", " ", text)
 
     return text.strip()
 
 
-def combine_text(
-    headline: str | None,
-    body: str | None
-) -> str:
+def combine_text(headline: str | None, body: str | None) -> str:
 
-    return " ".join(
-        part for part in [
-            clean_text(headline),
-            clean_text(body)
-        ]
-        if part
-    )
+    return " ".join(part for part in [clean_text(headline), clean_text(body)] if part)

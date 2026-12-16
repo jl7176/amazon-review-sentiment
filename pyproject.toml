@@ -29,4 +29,19 @@ dev = [
     "ipykernel>=7.4.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
+    "ruff>=0.17.7",
 ]
+
+[tool.ruff]
+extend-exclude = [
+    "notebooks",
+    "reference",
+    "examples",
+    "src/amazon_review_sentiment/old",
+    "tests/integration/x_test_ingestion.py",
+    "src/amazon_review_sentiment/train_online.py",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

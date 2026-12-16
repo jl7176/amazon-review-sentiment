@@ -22,9 +22,13 @@ jobs:
           - macos-latest
 
         python-version:
-          - "3.12"
+          - "3.13"
 
     runs-on: ${{ matrix.os }}
+
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src
+      UV_PYTHON: ${{ matrix.python-version }}
 
     steps:
 
@@ -58,7 +62,7 @@ jobs:
       - name: Generate coverage report
         run: |
           uv run pytest \
-            --cov=amazon_review_sentiment \
+            --cov=src/amazon_review_sentiment \
             --cov-report=xml \
             --cov-report=term-missing
 
